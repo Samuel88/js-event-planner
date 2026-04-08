@@ -1,0 +1,86 @@
+body {
+    background: linear-gradient(180deg, #f4f7fb 0%, #eef3f8 100%);
+    color: #1f2937;
+}
+
+.app-shell {
+    max-width: 1160px;
+}
+
+.section-card {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    padding: 1.25rem;
+}
+
+.range-value-badge {
+    background-color: #e7f1ff;
+    color: #0d6efd;
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.summary-box,
+.small-summary {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 14px;
+    padding: 1rem;
+}
+
+.guest-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.guest-card {
+    border: 1px solid #dee2e6;
+    border-left-width: 6px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.guest-card .card-body {
+    padding: 1rem;
+}
+
+.status-confirmed {
+    border-left-color: #198754;
+    background-color: #f2fbf6;
+}
+
+.status-pending {
+    border-left-color: #fd7e14;
+    background-color: #fff7ef;
+}
+
+.status-cancelled {
+    border-left-color: #dc3545;
+    background-color: #fff1f3;
+}
+
+.guest-status-text {
+    font-weight: 600;
+}
+
+.summary-title {
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.summary-list,
+.guest-name-list {
+    padding-left: 1.1rem;
+    margin-bottom: 0;
+}
+
+@media (max-width: 767.98px) {
+    .section-card {
+        padding: 1rem;
+    }
+}

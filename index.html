@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Planner</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="container py-4 py-md-5 app-shell">
+        <header class="text-center mb-4 mb-md-5">
+            <span class="badge text-bg-primary mb-3 px-3 py-2">Progetto didattico JavaScript DOM</span>
+            <h1 class="display-6 fw-bold mb-2">Event Planner</h1>
+            <p class="text-secondary mb-0">Crea un evento, aggiungi invitati e gestiscili con event delegation.</p>
+        </header>
+
+        <div class="row g-4">
+            <div class="col-12 col-lg-7">
+                <section class="section-card mb-4">
+                    <h2 class="h4 mb-3">1. Form evento</h2>
+
+                    <form id="event-form" class="row g-3">
+                        <div class="col-12">
+                            <label for="event-name" class="form-label">Nome evento</label>
+                            <input type="text" id="event-name" class="form-control" placeholder="Es. Festa di primavera"
+                                required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="event-date" class="form-label">Data</label>
+                            <input type="date" id="event-date" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="event-time" class="form-label">Ora</label>
+                            <input type="time" id="event-time" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="event-category" class="form-label">Categoria evento</label>
+                            <select id="event-category" class="form-select">
+                                <option value="Workshop">Workshop</option>
+                                <option value="Compleanno">Compleanno</option>
+                                <option value="Riunione aziendale">Riunione aziendale</option>
+                                <option value="Aperitivo">Aperitivo</option>
+                                <option value="Cerimonia">Cerimonia</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="max-participants" class="form-label">Numero massimo partecipanti</label>
+                            <input type="number" id="max-participants" class="form-control" min="1" value="30">
+                        </div>
+
+                        <div class="col-12">
+                            <label for="event-budget"
+                                class="form-label d-flex justify-content-between align-items-center">
+                                <span>Budget</span>
+                                <span id="budget-value" class="range-value-badge">1500 €</span>
+                            </label>
+                            <input type="range" id="event-budget" class="form-range" min="100" max="10000" step="100"
+                                value="1500">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label d-block mb-2">Servizi extra</label>
+                            <div class="row g-2">
+                                <div class="col-sm-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input extra-service" type="checkbox" value="Catering"
+                                            id="extra-catering">
+                                        <label class="form-check-label" for="extra-catering">Catering</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input extra-service" type="checkbox" value="Musica"
+                                            id="extra-music">
+                                        <label class="form-check-label" for="extra-music">Musica</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input extra-service" type="checkbox" value="Fotografo"
+                                            id="extra-photo">
+                                        <label class="form-check-label" for="extra-photo">Fotografo</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input extra-service" type="checkbox"
+                                            value="Decorazioni" id="extra-decor">
+                                        <label class="form-check-label" for="extra-decor">Decorazioni</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label d-block mb-2">Priorità</label>
+                            <div class="d-flex flex-wrap gap-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="priority" id="priority-low"
+                                        value="Bassa" checked>
+                                    <label class="form-check-label" for="priority-low">Bassa</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="priority" id="priority-medium"
+                                        value="Media">
+                                    <label class="form-check-label" for="priority-medium">Media</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="priority" id="priority-high"
+                                        value="Alta">
+                                    <label class="form-check-label" for="priority-high">Alta</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="event-notes" class="form-label">Note</label>
+                            <textarea id="event-notes" class="form-control" rows="4"
+                                placeholder="Scrivi indicazioni utili per l'organizzazione..."></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary px-4">Salva evento</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="section-card mb-4">
+                    <h2 class="h4 mb-3">2. Aggiunta invitato</h2>
+
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-6">
+                            <label for="guest-name" class="form-label">Nome invitato</label>
+                            <input type="text" id="guest-name" class="form-control" placeholder="Es. Giulia Rossi">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="guest-rsvp" class="form-label">Stato RSVP</label>
+                            <select id="guest-rsvp" class="form-select">
+                                <option value="Confermato">Confermato</option>
+                                <option value="In attesa" selected>In attesa</option>
+                                <option value="Annullato">Annullato</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <button type="button" id="add-guest-btn" class="btn btn-success w-100">Aggiungi</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-12 col-lg-5">
+                <section class="section-card mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="h4 mb-0">3. Lista invitati</h2>
+                        <span class="badge rounded-pill text-bg-dark">Totale: <span id="guest-count">0</span></span>
+                    </div>
+
+                    <p id="guest-empty-state" class="text-secondary mb-3">Nessun invitato inserito.</p>
+                    <div id="guest-list" class="guest-list"></div>
+                </section>
+
+                <section class="section-card">
+                    <h2 class="h4 mb-3">Riepilogo</h2>
+
+                    <div id="event-summary" class="summary-box" aria-live="polite">
+                        <p class="mb-0 text-secondary">Compila la form dell'evento per vedere qui il riepilogo completo.
+                        </p>
+                    </div>
+
+                    <hr>
+
+                    <div id="guest-summary-details" class="small-summary" aria-live="polite">
+                        <p class="mb-0 text-secondary">La situazione degli invitati comparirà qui.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
